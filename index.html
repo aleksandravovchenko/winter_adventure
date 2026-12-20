@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 Winter Holidays Adventure — Magical A1-A1+ English Lesson</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tone.js for cheerful sound effects -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <style>
+    :root {
+      --pine: #0f3d2e;
+      --pine-dark: #09261d;
+      --pine-light: #195944;
+      --cranberry: #c1121f;
+      --cranberry-light: #e63946;
+      --gold: #f4c430;
+      --gold-dark: #d4a017;
+      --cream: #fff9f0;
+      --snow: #f8fbff;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top, #17543f 0%, #0d3528 55%, #071f17 100%);
+      color: #1f2937;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Falling Snowflakes Canvas */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Twinkling Christmas Lights String */
+    .light-rope {
+      position: relative;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 8px;
+      height: 36px;
+      overflow: hidden;
+      border-top: 3px solid #1e293b;
+      z-index: 30;
+    }
+
+    .bulb {
+      width: 14px;
+      height: 22px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      position: relative;
+      margin-top: 3px;
+      animation: twinkle 1.8s infinite ease-in-out alternate;
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 3px;
+      width: 8px;
+      height: 6px;
+      background: #1f2937;
+      border-radius: 2px;
+    }
+
+    .bulb.red { background: #ff4d4d; box-shadow: 0 0 14px #ff4d4d, 0 0 24px #ff4d4d; animation-delay: 0s; }
+    .bulb.gold { background: #ffd43b; box-shadow: 0 0 14px #ffd43b, 0 0 24px #ffd43b; animation-delay: 0.4s; }
+    .bulb.green { background: #40c057; box-shadow: 0 0 14px #40c057, 0 0 24px #40c057; animation-delay: 0.8s; }
+    .bulb.blue { background: #339af0; box-shadow: 0 0 14px #339af0, 0 0 24px #339af0; animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.5; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    /* Candy cane striped border */
+    .candy-border {
+      background: repeating-linear-gradient(
+        45deg,
+        #c1121f,
+        #c1121f 12px,
+        #ffffff 12px,
+        #ffffff 24px
+      );
+    }
+
+    /* Festive button effects */
+    .btn-festive {
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+    }
+    .btn-festive:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 0 rgba(0,0,0,0.22);
+    }
+    .btn-festive:active {
+      transform: translateY(2px) scale(0.98);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+    }
+
+    /* Gift box bounce */
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .gift-bounce {
+      animation: gentleBounce 2.5s infinite ease-in-out;
+    }
+
+    /* Stage visibility animation */
+    .stage-panel {
+      display: none;
+      animation: fadeSlideIn 0.35s ease-out;
+    }
+    .stage-panel.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Highlighted vocabulary word inside forum */
+    .vocab-highlight {
+      background: linear-gradient(120deg, #ffe066 0%, #ffd43b 100%);
+      color: #7c2d12;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      border-bottom: 2px dashed #c1121f;
+      transition: transform 0.15s ease;
+      display: inline-block;
+    }
+    .vocab-highlight:hover {
+      transform: scale(1.08);
+      background: #fcc419;
+    }
+
+    /* Floating toast / tooltip */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Scrollbar styling for stage nav */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Print styling for certificate */
+    @media print {
+      body * { visibility: hidden; }
+      #printable-certificate, #printable-certificate * { visibility: visible; }
+      #printable-certificate {
+        position: fixed;
+        inset: 0;
+        margin: 0;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="relative">
+
+  <!-- Animated Falling Snowflakes -->
+  <canvas id="snow-canvas"></canvas>
+  <!-- Confetti Celebration Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Custom Modal / Message Box (Never using alert()) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+    <div class="bg-[#fff9f0] border-4 border-[#f4c430] rounded-3xl max-w-md w-full p-6 text-center shadow-2xl transform transition-all">
+      <div id="modal-emoji" class="text-6xl mb-3">🎄</div>
+      <h3 id="modal-title" class="font-display text-2xl font-bold text-[#0f3d2e] mb-2">Merry Message!</h3>
+      <p id="modal-body" class="text-gray-700 text-lg mb-5 font-semibold"></p>
+      <button onclick="closeModal()" class="btn-festive bg-[#c1121f] hover:bg-[#e63946] text-white font-display font-bold px-8 py-3 rounded-full text-lg">
+        Awesome! ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- Twinkling Lights Header -->
+  <div class="sticky top-0 z-40 bg-[#09261d]/95 backdrop-blur-md shadow-xl border-b-4 border-[#f4c430]">
+    <div class="light-rope" aria-hidden="true">
+      <div class="bulb red"></div><div class="bulb gold"></div><div class="bulb green"></div><div class="bulb blue"></div>
+      <div class="bulb red"></div><div class="bulb gold"></div><div class="bulb green"></div><div class="bulb blue"></div>
+      <div class="bulb red"></div><div class="bulb gold"></div><div class="bulb green"></div><div class="bulb blue"></div>
+      <div class="bulb red"></div><div class="bulb gold"></div><div class="bulb green"></div><div class="bulb blue"></div>
+    </div>
+
+    <header class="max-w-7xl mx-auto px-3 sm:px-6 pb-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Title -->
+      <div class="flex items-center gap-3">
+        <div class="text-3xl sm:text-4xl animate-bounce">🎅</div>
+        <div>
+          <h1 class="font-display text-xl sm:text-2xl md:text-3xl font-bold text-[#fff9f0] leading-tight drop-shadow">
+            Winter Holidays <span class="text-[#f4c430]">Adventure!</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-emerald-200 font-semibold">
+            A1–A1+ Kids Interactive English Lesson • North Pole Edition ❄️
+          </p>
+        </div>
+      </div>
+
+      <!-- Controls: Sound, Teacher Mode, Star Counter -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <button id="sound-toggle" onclick="toggleSound()" class="btn-festive bg-[#195944] hover:bg-[#23755a] text-white px-3 py-2 rounded-full text-sm font-bold flex items-center gap-1.5 border border-emerald-400/40">
+          <span id="sound-icon">🔔</span> <span class="hidden sm:inline">Sounds: ON</span>
+        </button>
+
+        <button id="teacher-toggle" onclick="toggleTeacherMode()" class="btn-festive bg-[#f4c430] hover:bg-[#ffd43b] text-[#09261d] px-3 py-2 rounded-full text-sm font-bold flex items-center gap-1.5">
+          <span>🧑‍🏫</span> <span id="teacher-label">Teacher Tips: OFF</span>
+        </button>
+
+        <div class="bg-[#c1121f] text-white px-4 py-1.5 rounded-full font-display font-bold text-base sm:text-lg flex items-center gap-2 shadow-lg border-2 border-[#f4c430]">
+          <span class="text-xl animate-pulse">⭐</span>
+          <span id="star-count">0</span>
+          <span class="text-xs text-yellow-200 font-sans hidden sm:inline">Stars</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stepper Navigation Bar (All 9 Lesson Stages) -->
+    <nav class="max-w-7xl mx-auto px-2 sm:px-6 pb-3">
+      <div id="stage-nav" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+        <!-- Buttons injected by JS -->
+      </div>
+    </nav>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+    <!-- Progress Bar -->
+    <div class="mb-6 bg-[#09261d]/70 rounded-full p-1.5 border border-emerald-400/30 shadow-inner">
+      <div class="flex items-center justify-between text-xs text-emerald-100 font-bold px-3 mb-1">
+        <span>🎄 Adventure Progress</span>
+        <span id="progress-label">Stage 1 of 9</span>
+      </div>
+      <div class="w-full bg-emerald-950 rounded-full h-3 overflow-hidden">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-[#c1121f] via-[#f4c430] to-[#40c057] transition-all duration-500 rounded-full" style="width: 11%;"></div>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         STAGE 1: WARM-UP
+         ======================================================== -->
+    <section id="stage-1" class="stage-panel active">
+      <div class="bg-[#fff9f0] rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-[#f4c430]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="bg-[#c1121f] text-white font-display font-bold px-4 py-1 rounded-full text-sm uppercase tracking-wider">Stage 1 • Warm-up</span>
+          <span class="text-sm font-bold text-[#0f3d2e] bg-emerald-100 px-3 py-1 rounded-full">⏱ 5 mins</span>
+        </div>
+
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#0f3d2e] mb-2">❄️ Snowball Warm-up!</h2>
+        <p class="text-gray-700 text-lg mb-6 font-semibold">Let's wake up our bodies and get ready for a magical winter adventure!</p>
+
+        <!-- Teacher Tip Box -->
+        <div class="teacher-tip hidden mb-6 bg-amber-100 border-l-4 border-amber-500 p-4 rounded-xl text-amber-900">
+          <strong>🧑‍🏫 Teacher Tip:</strong> Ask each student to pick a mood emoji first and say "Today I feel like a happy snowman!" Then invite students to click gift boxes one by one and act out the movement on camera or in class. Award +1 star for energy!
+        </div>
+
+        <!-- Mood Check-In -->
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-5 mb-8">
+          <h3 class="font-display text-xl font-bold text-[#0f3d2e] mb-3">1. How do you feel today? Pick your festive mood!</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="mood-grid">
+            <button onclick="pickMood(this, 'Excited Elf! 🧝')" class="mood-btn btn-festive bg-white border-2 border-emerald-200 hover:border-[#c1121f] rounded-2xl p-4 text-center">
+              <div class="text-5xl mb-2">🧝</div>
+              <div class="font-display font-bold text-[#0f3d2e]">Excited Elf</div>
+            </button>
+            <button onclick="pickMood(this, 'Sleepy Reindeer! 🦌')" class="mood-btn btn-festive bg-white border-2 border-emerald-200 hover:border-[#c1121f] rounded-2xl p-4 text-center">
+              <div class="text-5xl mb-2">🦌</div>
+              <div class="font-display font-bold text-[#0f3d2e]">Sleepy Reindeer</div>
+            </button>
+            <button onclick="pickMood(this, 'Happy Snowman! ⛄')" class="mood-btn btn-festive bg-white border-2 border-emerald-200 hover:border-[#c1121f] rounded-2xl p-4 text-center">
+              <div class="text-5xl mb-2">⛄</div>
+              <div class="font-display font-bold text-[#0f3d2e]">Happy Snowman</div>
+            </button>
+            <button onclick="pickMood(this, 'Cold Polar Bear! 🐻‍❄️')" class="mood-btn btn-festive bg-white border-2 border-emerald-200 hover:border-[#c1121f] rounded-2xl p-4 text-center">
+              <div class="text-5xl mb-2">🐻‍❄️</div>
+              <div class="font-display font-bold text-[#0f3d2e]">Cold Polar Bear</div>
+            </button>
+          </div>
+          <p id="mood-feedback" class="mt-3 text-center font-bold text-[#c1121f] text-lg min-h-[28px]"></p>
+        </div>
+
+        <!-- Mystery Gift Boxes -->
+        <div>
+          <h3 class="font-display text-xl font-bold text-[#0f3d2e] mb-3">2. Open the Magic Gift Boxes & Act It Out! 🎁</h3>
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4" id="gift-boxes">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         STAGE 2: LEAD-IN TO THE TOPIC
+         ======================================================== -->
+    <section id="stage-2" class="stage-panel">
+      <div class="bg-[#fff9f0] rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-[#f4c430]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="bg-[#c1121f] text-white font-display font-bold px-4 py-1 rounded-full text-sm uppercase tracking-wider">Stage 2 • Lead-in</span>
+          <span class="text-sm font-bold text-[#0f3d2e] bg-emerald-100 px-3 py-1 rounded-full">⏱ 5 mins</span>
+        </div>
+
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#0f3d2e] mb-2">🧳 Mystery Winter Suitcase!</h2>
+        <p class="text-gray-700 text-lg mb-6 font-semibold">Look! Santa left a magic suitcase. Click the secret items inside to guess today's topic!</p>
+
+        <div class="teacher-tip hidden mb-6 bg-amber-100 border-l-4 border-amber-500 p-4 rounded-xl text-amber-900">
+          <strong>🧑‍🏫 Teacher Tip:</strong> Elicit predictions before clicking each clue. Ask: "Where are we going?", "Is it hot or cold there?", "What do you pack for winter?"
+        </div>
+
+        <!-- Interactive Suitcase -->
+        <div class="bg-gradient-to-br from-[#c1121f] to-[#8a0c15] p-4 sm:p-6 rounded-3xl border-4 border-[#f4c430] shadow-xl mb-8">
+          <div class="text-center text-yellow-200 font-display font-bold text-xl mb-4">✨ Click each mystery pocket to reveal a clue! ✨</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" id="suitcase-grid">
+            <!-- JS populated -->
+          </div>
+          <div id="suitcase-reveal" class="mt-5 bg-white/95 rounded-2xl p-4 text-center hidden">
+            <p class="font-display text-2xl font-bold text-[#0f3d2e]">🎉 You guessed it! Today's topic is: <span class="text-[#c1121f]">Winter Holidays Adventure!</span></p>
+          </div>
+        </div>
+
+        <!-- 3 Simple A1 Discussion Questions -->
+        <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-5">
+          <h3 class="font-display text-2xl font-bold text-[#0f3d2e] mb-4">💬 Let's Talk! (3 Quick Questions)</h3>
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="bg-white p-4 rounded-2xl shadow border border-blue-100">
+              <div class="text-3xl mb-2">❄️</div>
+              <p class="font-display font-bold text-lg text-[#0f3d2e] mb-1">1. Do you like winter?</p>
+              <p class="text-sm text-gray-500">Starter: "Yes, I do! / No, I don't because..."</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl shadow border border-blue-100">
+              <div class="text-3xl mb-2">⛄</div>
+              <p class="font-display font-bold text-lg text-[#0f3d2e] mb-1">2. What do you like to do in the snow?</p>
+              <p class="text-sm text-gray-500">Starter: "I like to play / ski / build..."</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl shadow border border-blue-100">
+              <div class="text-3xl mb-2">🎄</div>
+              <p class="font-display font-bold text-lg text-[#0f3d2e] mb-1">3. What is your favorite holiday drink or food?</p>
+              <p class="text-sm text-gray-500">Starter: "My favorite is hot chocolate / cookies..."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         STAGE 3: VOCABULARY PRESENTATION + PRACTICE
+         ======================================================== -->
+    <section id="stage-3" class="stage-panel">
+      <div class="bg-[#fff9f0] rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-[#f4c430]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="bg-[#c1121f] text-white font-display font-bold px-4 py-1 rounded-full text-sm uppercase tracking-wider">Stage 3 • Vocabulary</span>
+          <span class="text-sm font-bold text-[#0f3d2e] bg-emerald-100 px-3 py-1 rounded-full">⏱ 12 mins</span>
+        </div>
+
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#0f3d2e] mb-2">📚 Magical Winter Words!</h2>
+        <p class="text-gray-700 text-lg mb-6 font-semibold">Tap each card to hear & learn 10 adventure words! Then play the 2 fun games below.</p>
+
+        <div class="teacher-tip hidden mb-6 bg-amber-100 border-l-4 border-amber-500 p-4 rounded-xl text-amber-900">
+          <strong>🧑‍🏫 Teacher Tip:</strong> Drill pronunciation chorally and individually. Click the speaker button on each card to use browser text-to-speech, then ask students to make one silly sentence with their favorite word.
+        </div>
+
+        <!-- 10 Vocabulary Cards -->
+        <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
+          <!-- Generated by JS -->
+        </div>
+
+        <!-- Controlled Practice: Matching Quiz -->
+        <div class="bg-emerald-50 border-2 border-emerald-300 rounded-3xl p-5 sm:p-6 mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="font-display text-2xl font-bold text-[#0f3d2e]">🎯 Practice 1 (Controlled): Picture Match Quiz</h3>
+            <span id="match-score" class="bg-[#0f3d2e] text-yellow-300 font-bold px-3 py-1 rounded-full text-sm">Score: 0 / 5</span>
+          </div>
+          <p class="text-gray-600 font-semibold mb-4">Click the correct word for each picture clue!</p>
+          <div id="vocab-match-quiz" class="space-y-4">
+            <!-- JS populated -->
+          </div>
+        </div>
+
+        <!-- Semi-Controlled Practice: Fill in the Blanks -->
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="font-display text-2xl font-bold text-[#0f3d2e]">✍️ Practice 2 (Semi-Controlled): Fill in the Blanks</h3>
+            <span id="fill-score" class="bg-[#c1121f] text-white font-bold px-3 py-1 rounded-full text-sm">Score: 0 / 6</span>
+          </div>
+          <p class="text-gray-600 font-semibold mb-3">Choose the best word from the festive word bank to complete each sentence:</p>
+
+          <!-- Word Bank -->
+          <div class="flex flex-wrap gap-2 mb-5 bg-white p-3 rounded-2xl border border-amber-200">
+            <span class="text-xs uppercase font-bold text-amber-700 w-full mb-1">🎁 Word Bank:</span>
+            <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full text-sm">hot chocolate</span>
+            <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full text-sm">scarf</span>
+            <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full text-sm">sled</span>
+            <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full text-sm">reindeer</span>
+            <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full text-sm">fireplace</span>
+            <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full text-sm">snowman</span>
+          </div>
+
+          <div id="vocab-fill-blanks" class="space-y-3">
+            <!-- JS populated -->
+          </div>
+          <button onclick="checkVocabFill()" class="mt-5 btn-festive bg-[#0f3d2e] hover:bg-[#195944] text-white font-display font-bold px-6 py-3 rounded-full text-lg">
+            Check My Answers! 🌟
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         STAGE 4: PRE-READING
+         ======================================================== -->
+    <section id="stage-4" class="stage-panel">
+      <div class="bg-[#fff9f0] rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-[#f4c430]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="bg-[#c1121f] text-white font-display font-bold px-4 py-1 rounded-full text-sm uppercase tracking-wider">Stage 4 • Pre-reading</span>
+          <span class="text-sm font-bold text-[#0f3d2e] bg-emerald-100 px-3 py-1 rounded-full">⏱ 4 mins</span>
+        </div>
+
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#0f3d2e] mb-2">🔮 Predict the Forum!</h2>
+        <p class="text-gray-700 text-lg mb-6 font-semibold">We are about to read: <strong class="text-[#c1121f]">"Kids' Crazy Winter Adventure Forum!"</strong> What do you think happens in the funny stories?</p>
+
+        <div class="teacher-tip hidden mb-6 bg-amber-100 border-l-4 border-amber-500 p-4 rounded-xl text-amber-900">
+          <strong>🧑‍🏫 Teacher Tip:</strong> Remind students that predictions don't have to be right! Click YES or NO together, then check their guesses in Stage 5.
+        </div>
+
+        <div id="prediction-list" class="grid sm:grid-cols-2 gap-4 mb-6">
+          <!-- JS populated -->
+        </div>
+
+        <div class="text-center">
+          <button onclick="goToStage(5)" class="btn-festive bg-[#c1121f] hover:bg-[#e63946] text-white font-display font-bold px-8 py-3 rounded-full text-xl">
+            Let's Read the Forum & Check! 📖➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         STAGE 5: READING STORY (FORUM DISCUSSION)
+         ======================================================== -->
+    <section id="stage-5" class="stage-panel">
+      <div class="bg-[#fff9f0] rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-[#f4c430]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="bg-[#c1121f] text-white font-display font-bold px-4 py-1 rounded-full text-sm uppercase tracking-wider">Stage 5 • Reading</span>
+          <span class="text-sm font-bold text-[#0f3d2e] bg-emerald-100 px-3 py-1 rounded-full">⏱ 10 mins</span>
+        </div>
+
+        <!-- Forum Header Mockup -->
+        <div class="bg-[#0f3d2e] text-white rounded-t-3xl p-4 flex flex-wrap items-center justify-between gap-2 border-b-4 border-[#f4c430]">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">🌐</span>
+            <div>
+              <h2 class="font-display text-2xl font-bold text-[#f4c430]">NorthPoleKids.com Forum</h2>
+              <p class="text-xs text-emerald-200">Thread: Crazy Winter Holiday Adventures! • 4 Funny Posts • Tap yellow words for meanings!</p>
+            </div>
+          </div>
+          <span class="bg-emerald-700 text-xs font-bold px-3 py-1 rounded-full">🟢 124 Kids Online</span>
+        </div>
+
+        <div class="teacher-tip hidden my-4 bg-amber-100 border-l-4 border-amber-500 p-4 rounded-xl text-amber-900">
+          <strong>🧑‍🏫 Teacher Tip:</strong> Assign each student a character (Leo, Maya, Timmy, Chloe) to read aloud with funny voices! Click any highlighted yellow word to pop up its kid-friendly definition.
+        </div>
+
+        <!-- 4 Hilarious Posts containing ALL 10 target vocabulary words -->
+        <div id="forum-posts" class="bg-slate-100 p-4 sm:p-6 rounded-b-3xl space-y-5 border-x-2 border-b-2 border-slate-200 mb-8">
+          <!-- JS populated -->
+        </div>
+
+        <!-- Add Your Comment Mini-Box -->
+        <div class="bg-white border-2 border-emerald-300 rounded-2xl p-4 mb-8 shadow-sm">
+          <h3 class="font-display text-lg font-bold text-[#0f3d2e] mb-2">💬 Add Your Own Comment to the Forum!</h3>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="forum-name" type="text" placeholder="Your name (e.g. Alex)" class="border-2 border-gray-200 rounded-xl px-3 py-2 sm:w-44 focus:outline-none focus:border-[#0f3d2e] font-semibold">
+            <input id="forum-comment-input" type="text" placeholder="Write a funny winter sentence..." class="flex-1 border-2 border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:border-[#0f3d2e] font-semibold">
+            <button onclick="addForumComment()" class="btn-festive bg-[#0f3d2e] text-white font-display font-bold px-5 py-2 rounded-xl">Post! 🚀</button>
+          </div>
+        </div>
+
+        <!-- Reading Comprehension Questions -->
+        <div class="bg-red-50 border-2 border-red-200 rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="font-display text-2xl font-bold text-[#c1121f]">🕵️ Reading Check: True or False?</h3>
+            <span id="reading-score" class="bg-[#c1121f] text-white font-bold px-3 py-1 rounded-full text-sm">Score: 0 / 5</span>
+          </div>
+          <div id="reading-quiz" class="space-y-3">
+            <!-- JS populated -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         STAGE 6: GRAMMAR — PRESENT SIMPLE (5 EXERCISES, 10 SENTENCES EACH!)
+         ======================================================== -->
+    <section id="stage-6" class="stage-panel">
+      <div class="bg-[#fff9f0] rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-[#f4c430]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="bg-[#c1121f] text-white font-display font-bold px-4 py-1 rounded-full text-sm uppercase tracking-wider">Stage 6 • Grammar</span>
+          <span class="text-sm font-bold text-[#0f3d2e] bg-emerald-100 px-3 py-1 rounded-full">⏱ 15–20 mins • 50 Sentences!</span>
+        </div>
+
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#0f3d2e] mb-2">🎁 Present Simple Workshop!</h2>
+        <p class="text-gray-700 text-lg mb-6 font-semibold">We use <strong>Present Simple</strong> for winter habits, routines, and facts!</p>
+
+        <!-- Super-Visual A1 Cheat Sheet -->
+        <div class="grid md:grid-cols-3 gap-4 mb-8">
+          <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4">
+            <div class="font-display font-bold text-lg text-emerald-800 mb-1">✅ Positive (+)</div>
+            <p class="text-sm font-bold text-gray-800">I / You / We / They → <span class="bg-emerald-200 px-2 rounded">verb</span></p>
+            <p class="text-xs text-gray-600 mb-2">e.g. We <u>drink</u> hot chocolate.</p>
+            <p class="text-sm font-bold text-gray-800">He / She / It → <span class="bg-yellow-200 px-2 rounded">verb + -s / -es</span></p>
+            <p class="text-xs text-gray-600">e.g. She <u>skis</u> every winter.</p>
+          </div>
+          <div class="bg-red-50 border-2 border-red-400 rounded-2xl p-4">
+            <div class="font-display font-bold text-lg text-red-800 mb-1">❌ Negative (-)</div>
+            <p class="text-sm font-bold text-gray-800">I / You / We / They → <span class="bg-red-200 px-2 rounded">don't</span> + verb</p>
+            <p class="text-xs text-gray-600 mb-2">e.g. They <u>don't like</u> cold snow.</p>
+            <p class="text-sm font-bold text-gray-800">He / She / It → <span class="bg-red-200 px-2 rounded">doesn't</span> + verb</p>
+            <p class="text-xs text-gray-600">e.g. Leo <u>doesn't wear</u> a scarf.</p>
+          </div>
+          <div class="bg-blue-50 border-2 border-blue-400 rounded-2xl p-4">
+            <div class="font-display font-bold text-lg text-blue-800 mb-1">❓ Questions (?)</div>
+            <p class="text-sm font-bold text-gray-800"><span class="bg-blue-200 px-2 rounded">Do</span> + I / you / we / they + verb?</p>
+            <p class="text-xs text-gray-600 mb-2">e.g. <u>Do</u> you build a snowman?</p>
+            <p class="text-sm font-bold text-gray-800"><span class="bg-blue-200 px-2 rounded">Does</span> + he / she / it + verb?</p>
+            <p class="text-xs text-gray-600">e.g. <u>Does</u> Santa fly a sled?</p>
+          </div>
+        </div>
+
+        <!-- Grammar Exercise Tabs -->
+        <div class="flex flex-wrap gap-2 mb-6" id="grammar-tabs">
+          <button onclick="showGrammarEx(1)" class="g-tab active btn-festive bg-[#0f3d2e] text-white px-4 py-2 rounded-full font-display font-bold text-sm">Ex 1: Elf's Verb Chooser (10)</button>
+          <button onclick="showGrammarEx(2)" class="g-tab btn-festive bg-white border-2 border-[#0f3d2e] text-[#0f3d2e] px-4 py-2 rounded-full font-display font-bold text-sm">Ex 2: Snowman's Fill-in (10)</button>
+          <button onclick="showGrammarEx(3)" class="g-tab btn-festive bg-white border-2 border-[#0f3d2e] text-[#0f3d2e] px-4 py-2 rounded-full font-display font-bold text-sm">Ex 3: Grinch's Don't/Doesn't (10)</button>
+          <button onclick="showGrammarEx(4)" class="g-tab btn-festive bg-white border-2 border-[#0f3d2e] text-[#0f3d2e] px-4 py-2 rounded-full font-display font-bold text-sm">Ex 4: Reindeer's Do/Does (10)</button>
+          <button onclick="showGrammarEx(5)" class="g-tab btn-festive bg-white border-2 border-[#0f3d2e] text-[#0f3d2e] px-4 py-2 rounded-full font-display font-bold text-sm">Ex 5: Santa's Mistake Hunt (10)</button>
+        </div>
+
+        <!-- Exercise Containers -->
+        <div id="grammar-ex-1" class="g-panel bg-emerald-50 border-2 border-emerald-300 rounded-3xl p-5">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+            <h3 class="font-display text-2xl font-bold text-[#0f3d2e]">🧝 Exercise 1: Elf's Verb Chooser</h3>
+            <span id="g1-score" class="bg-[#0f3d2e] text-yellow-300 font-bold px-3 py-1 rounded-full text-sm">Score: 0 / 10</span>
+          </div>
+          <p class="text-gray-600 font-semibold mb-4">Click the correct Present Simple verb form!</p>
+          <div id="g1-list" class="space-y-3"></div>
+        </div>
+
+        <div id="grammar-ex-2" class="g-panel hidden bg-sky-50 border-2 border-sky-300 rounded-3xl p-5">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+            <h3 class="font-display text-2xl font-bold text-[#0f3d2e]">⛄ Exercise 2: Snowman's Fill-in-the-Blank</h3>
+            <span id="g2-score" class="bg-sky-700 text-white font-bold px-3 py-1 rounded-full text-sm">Score: 0 / 10</span>
+          </div>
+          <p class="text-gray-600 font-semibold mb-4">Type the correct Present Simple form of the verb in brackets!</p>
+          <div id="g2-list" class="space-y-3"></div>
+          <button onclick="checkGrammar2()" class="mt-5 btn-festive bg-sky-700 hover:bg-sky-800 text-white font-display font-bold px-6 py-3 rounded-full text-lg">Check Answers! ❄️</button>
+        </div>
+
+        <div id="grammar-ex-3" class="g-panel hidden bg-red-50 border-2 border-red-300 rounded-3xl p-5">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+            <h3 class="font-display text-2xl font-bold text-[#c1121f]">💚 Exercise 3: Grinch's Negative Fixer</h3>
+            <span id="g3-score" class="bg-[#c1121f] text-white font-bold px-3 py-1 rounded-full text-sm">Score: 0 / 10</span>
+          </div>
+          <p class="text-gray-600 font-semibold mb-4">Choose <strong>don't</strong> or <strong>doesn't</strong> to complete each negative sentence!</p>
+          <div id="g3-list" class="space-y-3"></div>
+        </div>
+
+        <div id="grammar-ex-4" class="g-panel hidden bg-amber-50 border-2 border-amber-300 rounded-3xl p-5">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+            <h3 class="font-display text-2xl font-bold text-[#0f3d2e]">🦌 Exercise 4: Reindeer's Question Maker</h3>
+            <span id="g4-score" class="bg-amber-600 text-white font-bold px-3 py-1 rounded-full text-sm">Score: 0 / 10</span>
+          </div>
+          <p class="text-gray-600 font-semibold mb-4">Choose <strong>Do</strong> or <strong>Does</strong> to make a correct question!</p>
+          <div id="g4-list" class="space-y-3"></div>
+        </div>
+
+        <div id="grammar-ex-5" class="g-panel hidden bg-purple-50 border-2 border-purple-300 rounded-3xl p-5">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+            <h3 class="font-display text-2xl font-bold text-purple-900">🎅 Exercise 5: Santa's Silly Mistake Hunt</h3>
+            <span id="g5-score" class="bg-purple-700 text-white font-bold px-3 py-1 rounded-full text-sm">Score: 0 / 10</span>
+          </div>
+          <p class="text-gray-600 font-semibold mb-4">Each sentence has ONE silly mistake! Pick the correct fixed sentence.</p>
+          <div id="g5-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         STAGE 7: SPEAKING (SPIN THE CHRISTMAS WHEEL)
+         ======================================================== -->
+    <section id="stage-7" class="stage-panel">
+      <div class="bg-[#fff9f0] rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-[#f4c430]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="bg-[#c1121f] text-white font-display font-bold px-4 py-1 rounded-full text-sm uppercase tracking-wider">Stage 7 • Speaking</span>
+          <span class="text-sm font-bold text-[#0f3d2e] bg-emerald-100 px-3 py-1 rounded-full">⏱ 8–10 mins</span>
+        </div>
+
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#0f3d2e] mb-2">🎡 Winter Holiday Talk Show!</h2>
+        <p class="text-gray-700 text-lg mb-6 font-semibold">Spin the magical wheel and answer the question using the sentence starters!</p>
+
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <!-- Wheel Column -->
+          <div class="flex flex-col items-center">
+            <div class="relative w-72 h-72 sm:w-80 sm:h-80">
+              <!-- Pointer Arrow -->
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 text-4xl drop-shadow">🔻</div>
+              <canvas id="wheel-canvas" width="320" height="320" class="w-full h-full rounded-full shadow-2xl border-8 border-[#f4c430]"></canvas>
+            </div>
+            <button onclick="spinWheel()" id="spin-btn" class="mt-6 btn-festive bg-[#c1121f] hover:bg-[#e63946] text-white font-display font-bold px-8 py-3 rounded-full text-xl">
+              🎄 SPIN THE WHEEL!
+            </button>
+          </div>
+
+          <!-- Prompt & Sentence Starters -->
+          <div class="space-y-4">
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-5 min-h-[120px] flex flex-col justify-center">
+              <span class="text-xs uppercase font-bold text-emerald-700 mb-1">🎤 Your Question:</span>
+              <p id="wheel-result" class="font-display text-2xl font-bold text-[#0f3d2e]">Click "Spin the Wheel!" to get your first speaking question! ✨</p>
+            </div>
+
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5">
+              <h3 class="font-display text-xl font-bold text-amber-900 mb-3">💡 Helpful Sentence Starters:</h3>
+              <ul class="space-y-2 text-gray-800 font-semibold">
+                <li>• "In winter, I always..."</li>
+                <li>• "My favorite winter activity is..."</li>
+                <li>• "Yes, I do! I drink... / No, I don't!"</li>
+                <li>• "My dream snowman has..."</li>
+                <li>• "One funny thing happened when..."</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         STAGE 8: WRAP-UP (3-2-1 + CERTIFICATE)
+         ======================================================== -->
+    <section id="stage-8" class="stage-panel">
+      <div class="bg-[#fff9f0] rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-[#f4c430]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="bg-[#c1121f] text-white font-display font-bold px-4 py-1 rounded-full text-sm uppercase tracking-wider">Stage 8 • Wrap-up</span>
+          <span class="text-sm font-bold text-[#0f3d2e] bg-emerald-100 px-3 py-1 rounded-full">⏱ 5 mins</span>
+        </div>
+
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#0f3d2e] mb-2">🌟 Golden Star Reflection!</h2>
+        <p class="text-gray-700 text-lg mb-6 font-semibold">Complete your 3-2-1 exit ticket and claim your Official Winter Explorer Certificate!</p>
+
+        <!-- 3-2-1 Exit Ticket -->
+        <div class="grid md:grid-cols-3 gap-4 mb-8">
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4">
+            <div class="font-display text-2xl font-bold text-[#0f3d2e] mb-2">3️⃣ New Words I Learned</div>
+            <input type="text" placeholder="e.g. mitten, sled, scarf" class="w-full border-2 border-emerald-200 rounded-xl px-3 py-2 font-semibold focus:outline-none focus:border-[#0f3d2e]">
+          </div>
+          <div class="bg-red-50 border-2 border-red-300 rounded-2xl p-4">
+            <div class="font-display text-2xl font-bold text-[#c1121f] mb-2">2️⃣ Funny Things From Forum</div>
+            <input type="text" placeholder="e.g. Timmy's dog stole a mitten!" class="w-full border-2 border-red-200 rounded-xl px-3 py-2 font-semibold focus:outline-none focus:border-[#c1121f]">
+          </div>
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4">
+            <div class="font-display text-2xl font-bold text-amber-800 mb-2">1️⃣ Thing I Want to Do</div>
+            <input type="text" placeholder="e.g. Drink hot chocolate!" class="w-full border-2 border-amber-200 rounded-xl px-3 py-2 font-semibold focus:outline-none focus:border-amber-600">
+          </div>
+        </div>
+
+        <!-- Certificate Generator -->
+        <div class="mb-4 flex flex-col sm:flex-row gap-3 items-center justify-center">
+          <input id="cert-name-input" type="text" placeholder="Enter Student's Name..." class="border-2 border-[#0f3d2e] rounded-full px-5 py-2.5 text-lg font-bold text-center w-full sm:w-72">
+          <button onclick="generateCertificate()" class="btn-festive bg-[#f4c430] hover:bg-[#ffd43b] text-[#09261d] font-display font-bold px-6 py-2.5 rounded-full text-lg">
+            🎉 Celebrate & Award Certificate!
+          </button>
+          <button onclick="window.print()" class="btn-festive bg-[#0f3d2e] text-white font-display font-bold px-5 py-2.5 rounded-full text-lg">
+            🖨️ Print
+          </button>
+        </div>
+
+        <div id="printable-certificate" class="bg-gradient-to-br from-[#fffdf7] to-[#fff1cc] border-8 border-double border-[#c1121f] rounded-3xl p-8 text-center shadow-xl max-w-2xl mx-auto">
+          <div class="text-5xl mb-2">🏆🎄⭐</div>
+          <p class="uppercase tracking-widest text-sm font-bold text-[#c1121f]">Official North Pole Academy Award</p>
+          <h3 class="font-display text-3xl sm:text-4xl font-bold text-[#0f3d2e] my-2">Winter Explorer Certificate</h3>
+          <p class="text-gray-600 font-semibold text-lg">This proudly certifies that</p>
+          <p id="cert-student-name" class="font-display text-4xl font-bold text-[#c1121f] my-3 border-b-2 border-dashed border-[#f4c430] inline-block px-6 pb-1">Super Student</p>
+          <p class="text-gray-700 font-semibold text-lg mb-4">completed the <strong>Winter Holidays Adventure</strong> English Lesson & earned:</p>
+          <div class="inline-flex items-center gap-2 bg-[#0f3d2e] text-[#f4c430] font-display font-bold text-2xl px-6 py-2 rounded-full">
+            <span>⭐</span> <span id="cert-stars">0</span> <span>Golden Stars!</span>
+          </div>
+          <p class="text-xs text-gray-500 mt-5 font-semibold">Signed: Santa's Head English Elf 🧝 • December 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         STAGE 9: HOMEWORK (COZY HOME MISSIONS)
+         ======================================================== -->
+    <section id="stage-9" class="stage-panel">
+      <div class="bg-[#fff9f0] rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-[#f4c430]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="bg-[#c1121f] text-white font-display font-bold px-4 py-1 rounded-full text-sm uppercase tracking-wider">Stage 9 • Homework</span>
+          <span class="text-sm font-bold text-[#0f3d2e] bg-emerald-100 px-3 py-1 rounded-full">🏠 Cozy Home Mission</span>
+        </div>
+
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#0f3d2e] mb-2">📜 Elf's Cozy Home Missions!</h2>
+        <p class="text-gray-700 text-lg mb-6 font-semibold">Complete these 3 fun missions before our next class!</p>
+
+        <div class="grid md:grid-cols-3 gap-5 mb-6">
+          <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-5">
+            <div class="text-4xl mb-2">🎨</div>
+            <h3 class="font-display text-xl font-bold text-[#0f3d2e] mb-2">Mission 1: Draw & Write</h3>
+            <p class="text-gray-700 font-semibold text-sm">Draw your own crazy winter adventure picture and write <strong>5 Present Simple sentences</strong> about it.</p>
+          </div>
+          <div class="bg-red-50 border-2 border-red-300 rounded-2xl p-5">
+            <div class="text-4xl mb-2">🎙️</div>
+            <h3 class="font-display text-xl font-bold text-[#c1121f] mb-2">Mission 2: Voice Note</h3>
+            <p class="text-gray-700 font-semibold text-sm">Record a <strong>30-second voice note</strong> describing your favorite winter holiday tradition using at least <strong>4 new words</strong>.</p>
+          </div>
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5">
+            <div class="text-4xl mb-2">✅</div>
+            <h3 class="font-display text-xl font-bold text-amber-800 mb-2">Mission 3: Checklist</h3>
+            <label class="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-1 cursor-pointer"><input type="checkbox" class="w-4 h-4 accent-[#0f3d2e]"> Drink hot chocolate ☕</label>
+            <label class="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-1 cursor-pointer"><input type="checkbox" class="w-4 h-4 accent-[#0f3d2e]"> Say 3 words to family 🗣️</label>
+            <label class="flex items-center gap-2 text-sm font-semibold text-gray-700 cursor-pointer"><input type="checkbox" class="w-4 h-4 accent-[#0f3d2e]"> Finish Mission 1 & 2 ⭐</label>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button onclick="copyHomework()" class="btn-festive bg-[#0f3d2e] hover:bg-[#195944] text-white font-display font-bold px-8 py-3 rounded-full text-lg">
+            📋 Copy Homework Text
+          </button>
+          <p id="copy-feedback" class="text-emerald-700 font-bold mt-2 min-h-[24px]"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Prev/Next Navigation -->
+    <div class="flex items-center justify-between mt-6 gap-4">
+      <button id="prev-btn" onclick="prevStage()" class="btn-festive bg-[#195944] text-white font-display font-bold px-6 py-3 rounded-full text-lg disabled:opacity-40">
+        ⬅️ Previous
+      </button>
+      <button id="next-btn" onclick="nextStage()" class="btn-festive bg-[#f4c430] text-[#09261d] font-display font-bold px-6 py-3 rounded-full text-lg disabled:opacity-40">
+        Next Stage ➡️
+      </button>
+    </div>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL STATE & SOUND EFFECTS (Tone.js)
+    // =========================================================================
+    let currentStage = 1;
+    const totalStages = 9;
+    let stars = 0;
+    let soundOn = true;
+    let teacherMode = false;
+
+    const stageLabels = [
+      "1. Warm-up", "2. Lead-in", "3. Vocab", "4. Pre-read",
+      "5. Reading", "6. Grammar", "7. Speaking", "8. Wrap-up", "9. Homework"
+    ];
+
+    function playSound(type) {
+      if (!soundOn) return;
+      try {
+        const synth = new Tone.Synth().toDestination();
+        if (type === 'correct') {
+          synth.triggerAttackRelease("C5", "8n");
+          setTimeout(() => synth.triggerAttackRelease("E5", "8n"), 90);
+          setTimeout(() => synth.triggerAttackRelease("G5", "8n"), 180);
+        } else if (type === 'wrong') {
+          synth.triggerAttackRelease("A3", "8n");
+        } else if (type === 'click') {
+          synth.triggerAttackRelease("E5", "16n");
+        } else if (type === 'win') {
+          ["C5", "E5", "G5", "C6"].forEach((note, i) => {
+            setTimeout(() => synth.triggerAttackRelease(note, "8n"), i * 110);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function addStars(amount) {
+      stars += amount;
+      document.getElementById('star-count').textContent = stars;
+      document.getElementById('cert-stars').textContent = stars;
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('sound-icon').textContent = soundOn ? '🔔' : '🔕';
+      document.querySelector('#sound-toggle span:last-child').textContent = soundOn ? 'Sounds: ON' : 'Sounds: OFF';
+    }
+
+    function toggleTeacherMode() {
+      teacherMode = !teacherMode;
+      document.querySelectorAll('.teacher-tip').forEach(el => {
+        el.classList.toggle('hidden', !teacherMode);
+      });
+      document.getElementById('teacher-label').textContent = teacherMode ? 'Teacher Tips: ON' : 'Teacher Tips: OFF';
+    }
+
+    function showModal(emoji, title, body) {
+      document.getElementById('modal-emoji').textContent = emoji;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      const modal = document.getElementById('custom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Speech Synthesis for vocabulary
+    function speakWord(text) {
+      playSound('click');
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.85;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    // =========================================================================
+    // 2. NAVIGATION
+    // =========================================================================
+    function renderNav() {
+      const nav = document.getElementById('stage-nav');
+      nav.innerHTML = '';
+      stageLabels.forEach((label, idx) => {
+        const num = idx + 1;
+        const btn = document.createElement('button');
+        btn.onclick = () => goToStage(num);
+        btn.className = `shrink-0 px-3 py-1.5 rounded-full font-display font-bold text-xs sm:text-sm transition-all ${
+          num === currentStage
+            ? 'bg-[#f4c430] text-[#09261d] scale-105 shadow-md'
+            : 'bg-[#195944] text-emerald-100 hover:bg-[#23755a]'
+        }`;
+        btn.textContent = label;
+        nav.appendChild(btn);
+      });
+    }
+
+    function goToStage(num) {
+      playSound('click');
+      currentStage = num;
+      document.querySelectorAll('.stage-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`stage-${num}`).classList.add('active');
+      document.getElementById('progress-label').textContent = `Stage ${num} of ${totalStages}`;
+      document.getElementById('progress-bar').style.width = `${(num / totalStages) * 100}%`;
+      document.getElementById('prev-btn').disabled = num === 1;
+      document.getElementById('next-btn').disabled = num === totalStages;
+      renderNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevStage() { if (currentStage > 1) goToStage(currentStage - 1); }
+    function nextStage() { if (currentStage < totalStages) goToStage(currentStage + 1); }
+
+    // =========================================================================
+    // 3. STAGE 1: WARM-UP
+    // =========================================================================
+    function pickMood(btn, moodText) {
+      playSound('correct');
+      addStars(1);
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('ring-4', 'ring-[#f4c430]'));
+      btn.classList.add('ring-4', 'ring-[#f4c430]');
+      document.getElementById('mood-feedback').textContent = `Yay! You feel like a ${moodText} (+1 ⭐)`;
+      launchConfetti();
+    }
+
+    const warmUpGifts = [
+      { icon: "🎁", color: "bg-red-600", action: "Act like a funny penguin walking on ice! 🐧" },
+      { icon: "🎀", color: "bg-emerald-700", action: "Jingle like a Christmas bell! Ding-dong! 🔔" },
+      { icon: "🎁", color: "bg-amber-500", action: "Pretend to drink hot chocolate! Yummy! ☕" },
+      { icon: "🎀", color: "bg-sky-600", action: "Throw an imaginary snowball at the screen! ❄️" },
+      { icon: "🎁", color: "bg-purple-600", action: "Freeze like a snowman for 5 seconds! ⛄" },
+      { icon: "🎀", color: "bg-pink-600", action: "Fly like Santa's reindeer around your chair! 🦌" }
+    ];
+
+    function initGifts() {
+      const container = document.getElementById('gift-boxes');
+      warmUpGifts.forEach((g, i) => {
+        const div = document.createElement('button');
+        div.className = `${g.color} gift-bounce btn-festive text-white rounded-2xl p-5 font-display font-bold shadow-lg border-4 border-yellow-300 flex flex-col items-center justify-center min-h-[120px]`;
+        div.innerHTML = `<span class="text-4xl mb-1">${g.icon}</span><span>Gift #${i + 1}</span>`;
+        div.onclick = () => {
+          playSound('correct');
+          addStars(1);
+          div.classList.remove('gift-bounce');
+          div.innerHTML = `<span class="text-sm sm:text-base leading-snug">${g.action}</span>`;
+          launchConfetti();
+        };
+        container.appendChild(div);
+      });
+    }
+
+    // =========================================================================
+    // 4. STAGE 2: MYSTERY SUITCASE
+    // =========================================================================
+    const suitcaseClues = [
+      { icon: "🧣", name: "A warm scarf", revealed: false },
+      { icon: "🥽", name: "Snow goggles", revealed: false },
+      { icon: "🎫", name: "Ticket to Lapland", revealed: false },
+      { icon: "🍬", name: "A candy cane", revealed: false }
+    ];
+    let revealedCount = 0;
+
+    function initSuitcase() {
+      const grid = document.getElementById('suitcase-grid');
+      suitcaseClues.forEach((c) => {
+        const btn = document.createElement('button');
+        btn.className = "btn-festive bg-[#fff9f0] text-[#0f3d2e] rounded-2xl p-4 font-display font-bold min-h-[120px] flex flex-col items-center justify-center border-2 border-yellow-400";
+        btn.innerHTML = `<span class="text-4xl mb-1">❓</span><span class="text-sm">Tap to open</span>`;
+        btn.onclick = () => {
+          if (!c.revealed) {
+            c.revealed = true;
+            revealedCount++;
+            playSound('correct');
+            addStars(1);
+            btn.innerHTML = `<span class="text-5xl mb-1">${c.icon}</span><span class="text-sm">${c.name}</span>`;
+            if (revealedCount === suitcaseClues.length) {
+              document.getElementById('suitcase-reveal').classList.remove('hidden');
+              launchConfetti();
+            }
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // 5. STAGE 3: VOCABULARY
+    // =========================================================================
+    const vocabList = [
+      { word: "snowman", icon: "⛄", pron: "/ˈsnoʊ.mæn/", def: "A person made of snow with a carrot nose.", ex: "We build a big snowman in the park." },
+      { word: "sled", icon: "🛷", pron: "/slɛd/", def: "Something you sit on to slide down snowy hills.", ex: "My sled goes super fast!" },
+      { word: "hot chocolate", icon: "☕", pron: "/hɒt ˈtʃɒk.lət/", def: "A warm, sweet chocolate drink.", ex: "I drink hot chocolate after playing." },
+      { word: "mitten", icon: "🧤", pron: "/ˈmɪt.ən/", def: "A warm winter glove for your hand.", ex: "Where is my red mitten?" },
+      { word: "reindeer", icon: "🦌", pron: "/ˈreɪn.dɪər/", def: "A magical winter deer that pulls Santa's sled.", ex: "The reindeer has a shiny nose." },
+      { word: "snowflake", icon: "❄️", pron: "/ˈsnoʊ.fleɪk/", def: "One tiny, pretty piece of snow.", ex: "A snowflake lands on my nose!" },
+      { word: "scarf", icon: "🧣", pron: "/skɑːrf/", def: "A long warm cloth for your neck.", ex: "She wears a green scarf." },
+      { word: "ski", icon: "⛷️", pron: "/skiː/", def: "To slide on snow wearing long flat boots.", ex: "He likes to ski on the mountain." },
+      { word: "fireplace", icon: "🔥", pron: "/ˈfaɪər.pleɪs/", def: "A warm fire inside a house.", ex: "Our cat sleeps by the fireplace." },
+      { word: "adventure", icon: "🗺️", pron: "/ədˈvɛn.tʃər/", def: "An exciting and fun trip or story!", ex: "Winter holidays are a big adventure!" }
+    ];
+
+    function initVocab() {
+      const grid = document.getElementById('vocab-grid');
+      vocabList.forEach(v => {
+        const card = document.createElement('div');
+        card.className = "bg-white rounded-2xl p-4 border-2 border-emerald-200 shadow hover:shadow-lg transition text-center flex flex-col justify-between";
+        card.innerHTML = `
+          <div>
+            <div class="text-5xl mb-2">${v.icon}</div>
+            <h4 class="font-display text-xl font-bold text-[#c1121f] capitalize">${v.word}</h4>
+            <p class="text-xs text-gray-500 font-semibold mb-1">${v.pron}</p>
+            <p class="text-xs text-gray-700 font-semibold mb-2">${v.def}</p>
+          </div>
+          <div>
+            <p class="text-xs bg-emerald-50 text-[#0f3d2e] rounded-xl p-2 italic mb-2">"${v.ex}"</p>
+            <button onclick="speakWord('${v.word}')" class="w-full btn-festive bg-[#0f3d2e] text-white text-xs font-bold py-1.5 rounded-full">🔊 Listen</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Controlled Practice: Matching Quiz (5 items)
+      const matchData = [
+        { q: "1. 🧤 Something warm you wear on your hand", options: ["mitten", "sled", "scarf"], ans: "mitten" },
+        { q: "2. 🦌 The animal that pulls Santa's sled", options: ["snowman", "reindeer", "fireplace"], ans: "reindeer" },
+        { q: "3. ☕ A warm, sweet drink for cold days", options: ["snowflake", "hot chocolate", "ski"], ans: "hot chocolate" },
+        { q: "4. 🛷 You ride this down a snowy hill", options: ["sled", "adventure", "mitten"], ans: "sled" },
+        { q: "5. 🔥 Keeps your living room cozy and warm", options: ["scarf", "fireplace", "reindeer"], ans: "fireplace" }
+      ];
+      let matchScore = 0;
+      const matchContainer = document.getElementById('vocab-match-quiz');
+      matchData.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = "bg-white p-3 rounded-2xl border border-emerald-200 flex flex-wrap items-center justify-between gap-2";
+        row.innerHTML = `<span class="font-bold text-gray-800">${item.q}</span><div class="flex gap-2" id="match-opts-${idx}"></div>`;
+        matchContainer.appendChild(row);
+        const optsDiv = row.querySelector(`#match-opts-${idx}`);
+        item.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.textContent = opt;
+          btn.className = "px-3 py-1 rounded-full border-2 border-emerald-300 font-bold text-sm hover:bg-emerald-100";
+          btn.onclick = () => {
+            if (optsDiv.dataset.done) return;
+            if (opt === item.ans) {
+              optsDiv.dataset.done = "1";
+              btn.className = "px-3 py-1 rounded-full bg-emerald-600 text-white font-bold text-sm";
+              matchScore++;
+              addStars(1);
+              playSound('correct');
+              launchConfetti();
+              document.getElementById('match-score').textContent = `Score: ${matchScore} / 5`;
+            } else {
+              btn.className = "px-3 py-1 rounded-full bg-red-500 text-white font-bold text-sm";
+              playSound('wrong');
+            }
+          };
+          optsDiv.appendChild(btn);
+        });
+      });
+
+      // Semi-Controlled Practice: Fill in the Blanks
+      const fillData = [
+        { pre: "1. After playing in the snow, I drink warm ", post: ".", ans: "hot chocolate" },
+        { pre: "2. Put on your long green ", post: " so your neck stays warm!", ans: "scarf" },
+        { pre: "3. Santa's favorite ", post: " has a glowing red nose.", ans: "reindeer" },
+        { pre: "4. We sit next to the ", post: " to warm our cold toes.", ans: "fireplace" },
+        { pre: "5. Look! Our funny ", post: " has a carrot for a nose.", ans: "snowman" },
+        { pre: "6. Let's take our ", post: " up the snowy hill!", ans: "sled" }
+      ];
+      const fillContainer = document.getElementById('vocab-fill-blanks');
+      fillData.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = "bg-white p-3 rounded-2xl border border-amber-200 font-semibold text-gray-800 flex flex-wrap items-center gap-1";
+        div.innerHTML = `${item.pre} <input id="fill-inp-${idx}" data-ans="${item.ans}" type="text" class="border-2 border-amber-400 rounded-lg px-2 py-1 w-36 font-bold text-center focus:outline-none focus:border-[#0f3d2e]"> ${item.post} <span id="fill-mark-${idx}" class="ml-1"></span>`;
+        fillContainer.appendChild(div);
+      });
+    }
+
+    function checkVocabFill() {
+      let score = 0;
+      for (let i = 0; i < 6; i++) {
+        const inp = document.getElementById(`fill-inp-${i}`);
+        const mark = document.getElementById(`fill-mark-${i}`);
+        if (inp.value.trim().toLowerCase() === inp.dataset.ans) {
+          score++;
+          mark.textContent = "✅";
+          inp.classList.add('bg-emerald-50', 'border-emerald-500');
+        } else {
+          mark.textContent = "❌";
+          inp.classList.add('bg-red-50', 'border-red-500');
+        }
+      }
+      document.getElementById('fill-score').textContent = `Score: ${score} / 6`;
+      if (score === 6) {
+        addStars(3);
+        playSound('win');
+        launchConfetti();
+        showModal("🎉", "Perfect Score!", "You got all 6 winter words right! +3 Golden Stars!");
+      } else {
+        playSound('click');
+      }
+    }
+
+    // =========================================================================
+    // 6. STAGE 4: PRE-READING
+    // =========================================================================
+    function initPredictions() {
+      const preds = [
+        "1. Does a snowman wear sunglasses? 🕶️⛄",
+        "2. Does someone fall off a sled? 🛷😂",
+        "3. Does a dog steal a mitten? 🐶🧤",
+        "4. Does a kid drink 5 cups of hot chocolate? ☕"
+      ];
+      const container = document.getElementById('prediction-list');
+      preds.forEach(p => {
+        const div = document.createElement('div');
+        div.className = "bg-white border-2 border-emerald-200 rounded-2xl p-4 flex items-center justify-between gap-3";
+        div.innerHTML = `
+          <span class="font-bold text-gray-800">${p}</span>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="this.classList.add('bg-emerald-600','text-white'); playSound('click');" class="px-3 py-1 rounded-full border-2 border-emerald-500 font-bold text-sm">YES</button>
+            <button onclick="this.classList.add('bg-red-500','text-white'); playSound('click');" class="px-3 py-1 rounded-full border-2 border-red-400 font-bold text-sm">NO</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // =========================================================================
+    // 7. STAGE 5: READING FORUM (ALL 10 VOCAB WORDS HIGHLIGHTED!)
+    // =========================================================================
+    function vocabTag(word) {
+      const v = vocabList.find(item => item.word === word);
+      return `<span class="vocab-highlight" onclick="showModal('${v.icon}', '${v.word.toUpperCase()}', '${v.def}')">${word}</span>`;
+    }
+
+    const forumPostsData = [
+      {
+        name: "Leo, 9", flag: "🇨🇦 Canada", avatar: "🧑‍🚀", time: "10 mins ago",
+        text: `Yesterday my brother and I went on a crazy winter ${vocabTag('adventure')}! We tried to ${vocabTag('ski')} down a tiny hill. My ${vocabTag('scarf')} flew into my eyes and I hit our giant ${vocabTag('snowman')}! Now the snowman has a nose made of MY carrot lunch! 🤣`
+      },
+      {
+        name: "Maya, 10", flag: "🇳🇴 Norway", avatar: "👧", time: "25 mins ago",
+        text: `Every evening we sit by the warm ${vocabTag('fireplace')} and drink ${vocabTag('hot chocolate')}. Last night a tiny ${vocabTag('snowflake')} landed on my cat's nose, and he jumped three feet into the air! Best holiday comedy show ever! 🐱`
+      },
+      {
+        name: "Timmy, 8", flag: "🇬🇧 UK", avatar: "👦", time: "1 hour ago",
+        text: `Help! I lost my blue ${vocabTag('mitten')} in the park! Then I saw our silly dog running away with it. He thinks it is a fuzzy toy! I chased him on my wooden ${vocabTag('sled')} and slid right into a snow bush! 🐶`
+      },
+      {
+        name: "Chloe, 11", flag: "🇫🇮 Finland", avatar: "🧝‍♀️", time: "2 hours ago",
+        text: `We visited Lapland! I saw a real ${vocabTag('reindeer')}! He was so funny—he tried to eat my sister's striped ${vocabTag('scarf')} because he thought it was grass. Don't worry, my sister won the tug-of-war! 🦌`
+      }
+    ];
+
+    function initForum() {
+      const container = document.getElementById('forum-posts');
+      forumPostsData.forEach((p, idx) => {
+        const div = document.createElement('div');
+        div.className = "bg-white rounded-2xl p-4 sm:p-5 shadow border border-slate-200";
+        div.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-3">
+              <div class="text-3xl bg-emerald-100 w-12 h-12 rounded-full flex items-center justify-center">${p.avatar}</div>
+              <div>
+                <div class="font-display font-bold text-[#0f3d2e]">${p.name} <span class="text-xs font-sans bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full ml-1">${p.flag}</span></div>
+                <div class="text-xs text-gray-400 font-semibold">${p.time}</div>
+              </div>
+            </div>
+          </div>
+          <p class="text-gray-800 font-semibold leading-relaxed text-base sm:text-lg mb-3">${p.text}</p>
+          <div class="flex gap-2">
+            <button onclick="reactPost(this)" class="text-sm bg-slate-100 hover:bg-red-100 px-3 py-1 rounded-full font-bold">❤️ <span>${idx * 3 + 4}</span></button>
+            <button onclick="reactPost(this)" class="text-sm bg-slate-100 hover:bg-yellow-100 px-3 py-1 rounded-full font-bold">😂 <span>${idx * 2 + 5}</span></button>
+            <button onclick="reactPost(this)" class="text-sm bg-slate-100 hover:bg-blue-100 px-3 py-1 rounded-full font-bold">⛄ <span>${idx + 2}</span></button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      // Reading Comprehension Quiz
+      const rQuiz = [
+        { q: "1. Leo hit a giant snowman while skiing.", ans: "True" },
+        { q: "2. Maya drinks cold orange juice by the fireplace.", ans: "False" },
+        { q: "3. Timmy's dog stole his blue mitten.", ans: "True" },
+        { q: "4. Chloe saw a penguin in Finland.", ans: "False" },
+        { q: "5. The reindeer tried to eat Chloe's sister's scarf.", ans: "True" }
+      ];
+      let rScore = 0;
+      const rqDiv = document.getElementById('reading-quiz');
+      rQuiz.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = "bg-white p-3 rounded-2xl border border-red-200 flex flex-wrap items-center justify-between gap-2";
+        row.innerHTML = `<span class="font-bold text-gray-800">${item.q}</span><div class="flex gap-2" id="rq-${idx}"></div>`;
+        rqDiv.appendChild(row);
+        const btns = row.querySelector(`#rq-${idx}`);
+        ["True", "False"].forEach(choice => {
+          const b = document.createElement('button');
+          b.textContent = choice;
+          b.className = "px-4 py-1 rounded-full border-2 border-red-300 font-bold text-sm hover:bg-red-100";
+          b.onclick = () => {
+            if (btns.dataset.done) return;
+            if (choice === item.ans) {
+              btns.dataset.done = "1";
+              b.className = "px-4 py-1 rounded-full bg-emerald-600 text-white font-bold text-sm";
+              rScore++;
+              addStars(1);
+              playSound('correct');
+              document.getElementById('reading-score').textContent = `Score: ${rScore} / 5`;
+            } else {
+              b.className = "px-4 py-1 rounded-full bg-red-500 text-white font-bold text-sm";
+              playSound('wrong');
+            }
+          };
+          btns.appendChild(b);
+        });
+      });
+    }
+
+    function reactPost(btn) {
+      playSound('click');
+      const span = btn.querySelector('span');
+      span.textContent = parseInt(span.textContent) + 1;
+    }
+
+    function addForumComment() {
+      const name = document.getElementById('forum-name').value.trim() || "Happy Student";
+      const text = document.getElementById('forum-comment-input').value.trim();
+      if (!text) return;
+      playSound('correct');
+      addStars(1);
+      const div = document.createElement('div');
+      div.className = "bg-emerald-50 rounded-2xl p-4 shadow border-2 border-emerald-300";
+      div.innerHTML = `
+        <div class="font-display font-bold text-[#0f3d2e] mb-1">🌟 ${name} <span class="text-xs text-gray-500 font-sans">Just now</span></div>
+        <p class="text-gray-800 font-semibold">${text}</p>
+      `;
+      document.getElementById('forum-posts').appendChild(div);
+      document.getElementById('forum-comment-input').value = '';
+      launchConfetti();
+    }
+
+    // =========================================================================
+    // 8. STAGE 6: GRAMMAR — 5 EXERCISES x 10 SENTENCES EACH = 50 SENTENCES!
+    // =========================================================================
+    function showGrammarEx(num) {
+      playSound('click');
+      document.querySelectorAll('.g-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`grammar-ex-${num}`).classList.remove('hidden');
+      document.querySelectorAll('.g-tab').forEach((t, i) => {
+        if (i + 1 === num) {
+          t.className = "g-tab active btn-festive bg-[#0f3d2e] text-white px-4 py-2 rounded-full font-display font-bold text-sm";
+        } else {
+          t.className = "g-tab btn-festive bg-white border-2 border-[#0f3d2e] text-[#0f3d2e] px-4 py-2 rounded-full font-display font-bold text-sm";
+        }
+      });
+    }
+
+    function initGrammar() {
+      // EX 1: 10 Sentences - Elf's Verb Chooser
+      const g1 = [
+        { q: "1. Leo ____ (build / builds) a snowman every December.", opts: ["build", "builds"], ans: "builds" },
+        { q: "2. We ____ (drink / drinks) hot chocolate after school.", opts: ["drink", "drinks"], ans: "drink" },
+        { q: "3. Santa ____ (fly / flies) across the snowy sky.", opts: ["fly", "flies"], ans: "flies" },
+        { q: "4. They ____ (wear / wears) warm mittens in winter.", opts: ["wear", "wears"], ans: "wear" },
+        { q: "5. Maya ____ (like / likes) sitting by the fireplace.", opts: ["like", "likes"], ans: "likes" },
+        { q: "6. I ____ (ski / skis) with my family on weekends.", opts: ["ski", "skis"], ans: "ski" },
+        { q: "7. The reindeer ____ (love / loves) eating carrots.", opts: ["love", "loves"], ans: "loves" },
+        { q: "8. My friends ____ (play / plays) with snowballs.", opts: ["play", "plays"], ans: "play" },
+        { q: "9. Timmy ____ (lose / loses) his scarf in the park.", opts: ["lose", "loses"], ans: "loses" },
+        { q: "10. You ____ (decorate / decorates) the Christmas tree nicely!", opts: ["decorate", "decorates"], ans: "decorate" }
+      ];
+      buildChoiceExercise('g1-list', 'g1-score', g1);
+
+      // EX 2: 10 Sentences - Snowman's Fill-in-the-Blank
+      const g2 = [
+        { pre: "1. He ", verb: "wear", post: " a red scarf every morning.", ans: "wears" },
+        { pre: "2. We ", verb: "make", post: " funny snowmen together.", ans: "make" },
+        { pre: "3. She ", verb: "watch", post: " Christmas movies on Friday.", ans: "watches" },
+        { pre: "4. I ", verb: "drink", post: " hot chocolate with marshmallows.", ans: "drink" },
+        { pre: "5. Santa ", verb: "give", post: " presents to good kids.", ans: "gives" },
+        { pre: "6. They ", verb: "ride", post: " their wooden sled down the hill.", ans: "ride" },
+        { pre: "7. The cat ", verb: "sleep", post: " near the warm fireplace.", ans: "sleeps" },
+        { pre: "8. My parents ", verb: "cook", post: " yummy holiday cookies.", ans: "cook" },
+        { pre: "9. Rudolf ", verb: "have", post: " a shiny red nose.", ans: "has" },
+        { pre: "10. You ", verb: "sing", post: " beautiful winter songs!", ans: "sing" }
+      ];
+      const g2List = document.getElementById('g2-list');
+      g2.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = "bg-white p-3 rounded-xl border border-sky-200 font-semibold text-gray-800 flex flex-wrap items-center gap-1";
+        div.innerHTML = `${item.pre} <input id="g2-inp-${i}" data-ans="${item.ans}" placeholder="(${item.verb})" class="border-2 border-sky-400 rounded-lg px-2 py-1 w-28 font-bold text-center"> ${item.post} <span id="g2-mark-${i}"></span>`;
+        g2List.appendChild(div);
+      });
+
+      // EX 3: 10 Sentences - Grinch's Don't / Doesn't
+      const g3 = [
+        { q: "1. The Grinch ____ like Christmas songs.", opts: ["don't", "doesn't"], ans: "doesn't" },
+        { q: "2. We ____ go swimming in the snow.", opts: ["don't", "doesn't"], ans: "don't" },
+        { q: "3. Leo ____ wear shorts in December.", opts: ["don't", "doesn't"], ans: "doesn't" },
+        { q: "4. I ____ like cold wet socks!", opts: ["don't", "doesn't"], ans: "don't" },
+        { q: "5. A snowman ____ drink hot tea.", opts: ["don't", "doesn't"], ans: "doesn't" },
+        { q: "6. They ____ forget their warm mittens.", opts: ["don't", "doesn't"], ans: "don't" },
+        { q: "7. She ____ ski on the grass.", opts: ["don't", "doesn't"], ans: "doesn't" },
+        { q: "8. Reindeer ____ drive big yellow buses.", opts: ["don't", "doesn't"], ans: "don't" },
+        { q: "9. He ____ sleep during the snowball fight.", opts: ["don't", "doesn't"], ans: "doesn't" },
+        { q: "10. You ____ eat the carrot nose!", opts: ["don't", "doesn't"], ans: "don't" }
+      ];
+      buildChoiceExercise('g3-list', 'g3-score', g3);
+
+      // EX 4: 10 Sentences - Reindeer's Do / Does
+      const g4 = [
+        { q: "1. ____ you like building snowmen?", opts: ["Do", "Does"], ans: "Do" },
+        { q: "2. ____ Santa live at the North Pole?", opts: ["Do", "Does"], ans: "Does" },
+        { q: "3. ____ they play in the snow every day?", opts: ["Do", "Does"], ans: "Do" },
+        { q: "4. ____ Maya drink hot chocolate at night?", opts: ["Do", "Does"], ans: "Does" },
+        { q: "5. ____ we have a red scarf at home?", opts: ["Do", "Does"], ans: "Do" },
+        { q: "6. ____ the elf make wooden toys?", opts: ["Do", "Does"], ans: "Does" },
+        { q: "7. ____ kids write letters to Santa?", opts: ["Do", "Does"], ans: "Do" },
+        { q: "8. ____ your dog chase your mittens?", opts: ["Do", "Does"], ans: "Does" },
+        { q: "9. ____ it snow a lot in Finland?", opts: ["Do", "Does"], ans: "Does" },
+        { q: "10. ____ you want to go on a winter adventure?", opts: ["Do", "Does"], ans: "Do" }
+      ];
+      buildChoiceExercise('g4-list', 'g4-score', g4);
+
+      // EX 5: 10 Sentences - Santa's Silly Mistake Hunt
+      const g5 = [
+        { q: "1. ❌ He play with snowballs.", opts: ["He plays with snowballs.", "He playing with snowballs."], ans: "He plays with snowballs." },
+        { q: "2. ❌ We drinks hot chocolate.", opts: ["We drink hot chocolate.", "We drinkes hot chocolate."], ans: "We drink hot chocolate." },
+        { q: "3. ❌ She don't like cold wind.", opts: ["She doesn't like cold wind.", "She doesn't likes cold wind."], ans: "She doesn't like cold wind." },
+        { q: "4. ❌ Do Santa fly a sled?", opts: ["Does Santa fly a sled?", "Does Santa flies a sled?"], ans: "Does Santa fly a sled?" },
+        { q: "5. ❌ They wears warm scarves.", opts: ["They wear warm scarves.", "They weares warm scarves."], ans: "They wear warm scarves." },
+        { q: "6. ❌ Does you like winter?", opts: ["Do you like winter?", "Do you likes winter?"], ans: "Do you like winter?" },
+        { q: "7. ❌ Leo have a red sled.", opts: ["Leo has a red sled.", "Leo haves a red sled."], ans: "Leo has a red sled." },
+        { q: "8. ❌ I doesn't ski on Monday.", opts: ["I don't ski on Monday.", "I don't skis on Monday."], ans: "I don't ski on Monday." },
+        { q: "9. ❌ My cat sleep by the fire.", opts: ["My cat sleeps by the fire.", "My cat sleepes by the fire."], ans: "My cat sleeps by the fire." },
+        { q: "10. ❌ Does reindeer eat pizza?", opts: ["Do reindeer eat pizza?", "Do reindeer eats pizza?"], ans: "Do reindeer eat pizza?" }
+      ];
+      buildChoiceExercise('g5-list', 'g5-score', g5);
+    }
+
+    function buildChoiceExercise(listId, scoreId, data) {
+      let score = 0;
+      const container = document.getElementById(listId);
+      data.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = "bg-white p-3 rounded-xl border border-gray-200 flex flex-wrap items-center justify-between gap-2";
+        row.innerHTML = `<span class="font-bold text-gray-800">${item.q}</span><div class="flex flex-wrap gap-2" id="${listId}-opt-${idx}"></div>`;
+        container.appendChild(row);
+        const optDiv = row.querySelector(`#${listId}-opt-${idx}`);
+        item.opts.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.textContent = opt;
+          btn.className = "px-3 py-1 rounded-full border-2 border-emerald-400 font-bold text-sm hover:bg-emerald-50";
+          btn.onclick = () => {
+            if (optDiv.dataset.done) return;
+            if (opt === item.ans) {
+              optDiv.dataset.done = "1";
+              btn.className = "px-3 py-1 rounded-full bg-emerald-600 text-white font-bold text-sm";
+              score++;
+              addStars(1);
+              playSound('correct');
+              document.getElementById(scoreId).textContent = `Score: ${score} / 10`;
+            } else {
+              btn.className = "px-3 py-1 rounded-full bg-red-500 text-white font-bold text-sm";
+              playSound('wrong');
+            }
+          };
+          optDiv.appendChild(btn);
+        });
+      });
+    }
+
+    function checkGrammar2() {
+      let score = 0;
+      for (let i = 0; i < 10; i++) {
+        const inp = document.getElementById(`g2-inp-${i}`);
+        const mark = document.getElementById(`g2-mark-${i}`);
+        if (inp.value.trim().toLowerCase() === inp.dataset.ans) {
+          score++;
+          mark.textContent = "✅";
+          inp.classList.add('bg-emerald-50', 'border-emerald-500');
+        } else {
+          mark.textContent = "❌";
+          inp.classList.add('bg-red-50', 'border-red-500');
+        }
+      }
+      document.getElementById('g2-score').textContent = `Score: ${score} / 10`;
+      if (score >= 8) { addStars(3); playSound('win'); launchConfetti(); }
+    }
+
+    // =========================================================================
+    // 9. STAGE 7: SPIN THE CHRISTMAS WHEEL
+    // =========================================================================
+    const wheelPrompts = [
+      "What do you wear in winter?",
+      "Do you drink hot chocolate?",
+      "Describe your dream snowman!",
+      "Tell a funny winter story!",
+      "Do you like skiing or sledding?",
+      "What is your favorite gift?",
+      "Where does Santa live?",
+      "What do you eat on holidays?"
+    ];
+    const wheelColors = ["#c1121f", "#0f3d2e", "#f4c430", "#195944", "#e63946", "#09261d", "#d4a017", "#2d6a4f"];
+    let wheelAngle = 0;
+
+    function drawWheel() {
+      const canvas = document.getElementById('wheel-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const cx = canvas.width / 2, cy = canvas.height / 2, r = 155;
+      const slice = (2 * Math.PI) / wheelPrompts.length;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      wheelPrompts.forEach((text, i) => {
+        const start = wheelAngle + i * slice;
+        const end = start + slice;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.fillStyle = wheelColors[i % wheelColors.length];
+        ctx.fill();
+        ctx.strokeStyle = "#fff9f0";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + slice / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = i % 4 === 2 ? "#09261d" : "#ffffff";
+        ctx.font = "bold 12px Nunito";
+        ctx.fillText(text.slice(0, 18) + (text.length > 18 ? "..." : ""), r - 12, 4);
+        ctx.restore();
+      });
+    }
+
+    function spinWheel() {
+      playSound('click');
+      const extra = 5 + Math.random() * 5;
+      const duration = 2200;
+      const startAngle = wheelAngle;
+      const startTime = performance.now();
+
+      function animate(now) {
+        const t = Math.min((now - startTime) / duration, 1);
+        const ease = 1 - Math.pow(1 - t, 3);
+        wheelAngle = startAngle + extra * Math.PI * ease;
+        drawWheel();
+        if (t < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          const slice = (2 * Math.PI) / wheelPrompts.length;
+          const normalized = (1.5 * Math.PI - (wheelAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+          const idx = Math.floor(normalized / slice) % wheelPrompts.length;
+          document.getElementById('wheel-result').textContent = wheelPrompts[idx];
+          playSound('win');
+          addStars(1);
+          launchConfetti();
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    // =========================================================================
+    // 10. STAGE 8 & 9: CERTIFICATE & HOMEWORK
+    // =========================================================================
+    function generateCertificate() {
+      const name = document.getElementById('cert-name-input').value.trim() || "Super Student";
+      document.getElementById('cert-student-name').textContent = name;
+      document.getElementById('cert-stars').textContent = stars;
+      playSound('win');
+      launchConfetti();
+    }
+
+    function copyHomework() {
+      const text = `🎄 Winter Holidays Adventure Homework (A1-A1+):\n1. Draw your crazy winter adventure and write 5 Present Simple sentences.\n2. Record a 30-second voice note describing your favorite winter holiday tradition using 4 new words.\n3. Check off the cozy winter checklist!`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      document.getElementById('copy-feedback').textContent = "Copied! Ready to paste! ✅";
+      playSound('correct');
+    }
+
+    // =========================================================================
+    // 11. SNOWFALL & CONFETTI CANVASES
+    // =========================================================================
+    function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+      const flakes = Array.from({ length: 65 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 3 + 1.5, d: Math.random() * 1 + 0.4
+      }));
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "rgba(255,255,255,0.75)";
+        ctx.beginPath();
+        flakes.forEach(f => {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.d;
+          f.x += Math.sin(f.y * 0.01) * 0.4;
+          if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+        });
+        ctx.fill();
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#f4c430', '#c1121f', '#40c057', '#ffffff', '#339af0'];
+      const parts = Array.from({ length: 70 }, () => ({
+        x: canvas.width / 2, y: canvas.height / 3,
+        vx: (Math.random() - 0.5) * 14, vy: Math.random() * -10 - 3,
+        size: Math.random() * 8 + 4, color: colors[Math.floor(Math.random() * colors.length)],
+        life: 60
+      }));
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        parts.forEach(p => {
+          if (p.life > 0) {
+            alive = true;
+            p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.life--;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          }
+        });
+        if (alive) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      step();
+    }
+
+    // =========================================================================
+    // INIT ON LOAD
+    // =========================================================================
+    window.onload = function () {
+      renderNav();
+      initGifts();
+      initSuitcase();
+      initVocab();
+      initPredictions();
+      initForum();
+      initGrammar();
+      drawWheel();
+      initSnow();
+      document.getElementById('prev-btn').disabled = true;
+    };
+  </script>
+</body>
+</html>
